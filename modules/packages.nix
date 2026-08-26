@@ -27,6 +27,8 @@
 		clippy
 		rust-analyzer
 		clang
+		vscode-langservers-extracted
+		libreoffice-qt
 	];
 
 	programs.firefox.enable = true;

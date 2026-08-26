@@ -55,10 +55,29 @@
       ];
 
       general = {
-        gaps_in = 4;
-        gaps_out = 8;
+        gaps_in = 0;
+        gaps_out = 0;
         border_size = 2;
         layout = "dwindle";
+      };
+
+      animations = {
+        enabled = true;
+        bezier = [
+          "linear, 0, 0, 1, 1"
+        ];
+        animation = [
+          "windows, 1, 3, linear"
+          "workspaces, 1, 3, linear"
+          "fade, 1, 3, linear"
+          "border, 1, 3, linear"
+        ];
+      };
+
+      input = {
+        touchpad = {
+          natural_scroll = true;
+        };
       };
 
       bind = [
