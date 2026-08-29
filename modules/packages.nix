@@ -8,18 +8,11 @@
 		zellij
 		gh
 		appimage-run
-		mako
-		hyprpaper
 		bolt-launcher
-		networkmanagerapplet
-		rofi
 		fastfetch
 		discord
 		spotify
 		evince
-		grim
-		slurp
-		nautilus
 		thunderbird
 		rustc
 		cargo
@@ -29,6 +22,8 @@
 		clang
 		vscode-langservers-extracted
 		libreoffice-qt
+		obsidian
+		wl-clipboard
 	];
 
 	programs.firefox.enable = true;
