@@ -12,7 +12,6 @@
 		fastfetch
 		discord
 		spotify
-		evince
 		thunderbird
 		rustc
 		cargo
@@ -24,6 +23,8 @@
 		libreoffice-qt
 		obsidian
 		wl-clipboard
+		zed-editor
+		claude-code
 	];
 
 	programs.firefox.enable = true;
@@ -37,6 +38,7 @@
 			mesa
 		];
 	};
+	programs.gamescope.enable = true;
 
 	programs.appimage.enable = true;
 	programs.appimage.binfmt = true;

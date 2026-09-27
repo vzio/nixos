@@ -7,20 +7,12 @@
     packages = [];
 
     sessionVariables.NIXOS_OZONE_WL = "1";
-
-    pointerCursor = {
-      gtk.enable = true;
-      package = pkgs.bibata-cursors;
-      name = "Bibata-Modern-Classic";
-      size = 24;
-    };
   };
 
   programs.alacritty = {
     enable = true;
     settings = {
-      window.padding = { x = 2; y = 2; };
-      copy_command = "wl_copy";
+      window.padding = { x = 0; y = 0; };
       font = {
         size = 13.0;
         offset = { y = 1; x = 1; };
@@ -33,6 +25,27 @@
       colors = {
         primary = {
           background = "#202020";
+          foreground = "#e7e7e7";
+        };
+        normal = {
+          black   = "#202020";
+          red     = "#ff7171";
+          green   = "#C3E88D";
+          yellow  = "#ffb45e";
+          blue    = "#5f9dff";
+          magenta = "#C792EA";
+          cyan    = "#89DDFF";
+          white   = "#e7e7e7";
+        };
+        bright = {
+          black   = "#777777";
+          red     = "#ff8a8a";
+          green   = "#d5f0a2";
+          yellow  = "#ffc880";
+          blue    = "#85b5ff";
+          magenta = "#d9b3f0";
+          cyan    = "#b0e8ff";
+          white   = "#ffffff";
         };
       };
     };
@@ -40,6 +53,11 @@
 
   programs.zellij = {
     enable = true;
+    settings = {
+      copy_command = "wl-copy";
+      pane_frames = false;
+      default_layout = "compact";
+    };
   };
 
   xdg.configFile."zellij/layouts/default.kdl".text = ''
