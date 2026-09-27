@@ -1,0 +1,39 @@
+{ config, pkgs, ... }:
+{
+  programs.helix = {
+    enable = true;
+    settings = {
+      theme = "ashen";
+      editor = {
+        lsp = {
+          display-messages = true;
+          display-inlay-hints = false;
+        };
+        end-of-line-diagnostics = "warning";
+        inline-diagnostics = {
+          cursor-line = "hint";
+          other-lines = "disable";
+        };
+      };
+      keys.normal = {
+        space.l = ":toggle lsp.display-inlay-hints";
+      };
+    };
+  };
+
+  programs.git = {
+    enable = true;
+    userName = "vaz-dev";
+    userEmail = "lucas@vazdev.com.br";
+    extraConfig = {
+      init.defaultBranch = "main";
+      pull.rebase = true;
+      push.autoSetupRemote = true;
+    };
+  };
+
+  programs.direnv = {
+    enable = true;
+    nix-direnv.enable = true;
+  };
+}

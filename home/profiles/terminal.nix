@@ -1,19 +1,11 @@
 { config, pkgs, ... }:
 {
-  home = {
-    username = "vaz";
-    homeDirectory = "/home/vaz";
-    stateVersion = "26.05";
-    packages = [];
-
-    sessionVariables.NIXOS_OZONE_WL = "1";
-  };
-
   programs.alacritty = {
     enable = true;
     settings = {
       window.padding = { x = 0; y = 0; };
       font = {
+        normal.family = "JetBrainsMono Nerd Font Mono";
         size = 13.0;
         offset = { y = 1; x = 1; };
       };
@@ -77,33 +69,5 @@
       ExecStart = "${pkgs.coreutils}/bin/true";
       ExecStop = "${pkgs.zellij}/bin/zellij kill-all-sessions -y";
     };
-  };
-
-  programs.helix = {
-    enable = true;
-    settings = {
-      theme = "ashen";
-      editor = {
-        lsp = {
-          display-messages = true;
-          display-inlay-hints = false;
-        };
-        end-of-line-diagnostics = "warning";
-        inline-diagnostics = {
-          cursor-line = "hint";
-          other-lines = "disable";
-        };
-      };
-      keys.normal = {
-        space.l = ":toggle lsp.display-inlay-hints";
-      };
-    };
-  };
-
-  programs.bash = {
-    enable = true;
-    initExtra = ''
-      PS1='\[\e[34m\]\u@\h \[\e[90m\]\w \[\e[34m\]>\[\e[0m\] '
-    '';
   };
 }
