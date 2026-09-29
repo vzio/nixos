@@ -8,7 +8,7 @@ let
   nvidiaCard = "/dev/dri/card0";
   intelCard = "/dev/dri/card1";
 
-  wallpaper = ./assets/bg.png;
+  wallpaper = ./assets/bg.jpg;
 
   lockCmd = "${pkgs.waylock}/bin/waylock -fork-on-lock -init-color 0x121212 -input-color 0x89492a -input-alt-color 0xd87c4a -fail-color 0xc53030";
 in
