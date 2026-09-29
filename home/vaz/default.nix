@@ -2,6 +2,8 @@
 {
   imports = [
     ../profiles/desktop.nix
+    ../profiles/hyprland.nix
+    ../profiles/waybar.nix
     ../profiles/terminal.nix
     ../profiles/coding.nix
   ];

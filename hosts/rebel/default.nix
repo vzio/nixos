@@ -6,6 +6,7 @@
 
     ../../modules/core
     ../../modules/profiles/desktop.nix
+    ../../modules/profiles/hyprland.nix
     ../../modules/profiles/coding.nix
     ../../modules/profiles/gaming.nix
     ../../modules/profiles/office.nix

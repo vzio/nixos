@@ -1,17 +1,5 @@
 { config, pkgs, ... }:
 {
-  services.xserver.enable = true;
-  services.displayManager.sddm.enable = true;
-  services.desktopManager.plasma6.enable = true;
-
-  environment.plasma6.excludePackages = with pkgs.kdePackages; [
-    elisa
-    konsole
-    kate
-    khelpcenter
-    plasma-browser-integration
-  ];
-
   security.rtkit.enable = true;
   services.pipewire = {
     enable = true;
@@ -22,6 +10,9 @@
     enable = true;
     powerOnBoot = true;
   };
+
+  services.udisks2.enable = true;
+  services.gnome.gnome-keyring.enable = true;
 
   fonts = {
     packages = with pkgs; [
@@ -47,5 +38,8 @@
     fastfetch
     discord
     spotify
+    wiremix
+    bluetuith
+    impala
   ];
 }
