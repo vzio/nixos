@@ -5,8 +5,8 @@ let
   loginctl = "${pkgs.systemd}/bin/loginctl";
   wpctl = "${pkgs.wireplumber}/bin/wpctl";
 
-  nvidiaCard = "/dev/dri/by-path/pci-0000:01:00.0-card";
-  intelCard = "/dev/dri/by-path/pci-0000:00:02.0-card";
+  nvidiaCard = "/dev/dri/card0";
+  intelCard = "/dev/dri/card1";
 
   wallpaper = ./assets/bg.png;
 
@@ -69,7 +69,7 @@ in
         "$mod, Q, killactive"
         "$mod, V, togglefloating"
         "$mod, F, fullscreen"
-        "$mod, S, togglesplit"
+        "$mod, S, layoutmsg, togglesplit"
         "$mod, SPACE, togglespecialworkspace, main"
         "$mod, R, exec, ${terminal} --class launcher -e ${pkgs.sway-launcher-desktop}/bin/sway-launcher-desktop"
         "$mod, E, exec, ${terminal} -e ${pkgs.yazi}/bin/yazi"
