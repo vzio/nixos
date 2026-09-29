@@ -23,9 +23,11 @@
 
   programs.git = {
     enable = true;
-    userName = "vaz-dev";
-    userEmail = "lucas@vazdev.com.br";
-    extraConfig = {
+    settings = {
+      user = {
+        name = "vaz-dev";
+        email = "lucas@vazdev.com.br";
+      };
       init.defaultBranch = "main";
       pull.rebase = true;
       push.autoSetupRemote = true;
