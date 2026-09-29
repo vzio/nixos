@@ -57,7 +57,7 @@ in
 
       input.touchpad.natural_scroll = true;
 
-      windowrule = [
+      window_rule = [
         "workspace special:main, class:^(scratchpad)$"
         "float, class:^(launcher)$"
         "size 50% 60%, class:^(launcher)$"
@@ -140,10 +140,7 @@ in
       ipc = "on";
       splash = false;
       preload = [ "${wallpaper}" ];
-      wallpaper = [
-        "eDP-1,${wallpaper}"
-        "HDMI-A-2,${wallpaper}"
-      ];
+      wallpaper = [ ",${wallpaper}" ];
     };
   };
 
