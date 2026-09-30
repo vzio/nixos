@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, osConfig, pkgs, ... }:
 {
   programs.waybar = {
     enable = true;
@@ -11,7 +11,7 @@
 
       modules-left = [ "hyprland/workspaces" ];
       modules-center = [ "clock" ];
-      modules-right = [ "pulseaudio" "cpu" "memory" "battery" "network" "tray" ];
+      modules-right = [ "pulseaudio" "cpu" "temperature" "custom/gpu" "memory" "battery" "network" "tray" ];
 
       "hyprland/workspaces" = {
         disable-scroll = true;
@@ -35,6 +35,21 @@
         format = "cpu {usage}%";
       };
 
+      temperature = {
+        interval = 5;
+        hwmon-path-abs = "/sys/devices/platform/coretemp.0/hwmon";
+        input-filename = "temp1_input";
+        format = "cpu {temperatureC}°C";
+        critical-threshold = 90;
+      };
+
+      "custom/gpu" = {
+        interval = 5;
+        exec = "${osConfig.hardware.nvidia.package.bin}/bin/nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader";
+        format = "gpu {}°C";
+        tooltip = false;
+      };
+
       memory = {
         interval = 5;
         format = "mem {percentage}%";
@@ -50,8 +65,9 @@
       };
 
       network = {
-        format-wifi = "{essid}";
-        format-ethernet = "eth";
+        interval = 2;
+        format-wifi = "↓{bandwidthDownBytes} ↑{bandwidthUpBytes}";
+        format-ethernet = "↓{bandwidthDownBytes} ↑{bandwidthUpBytes}";
         format-disconnected = "offline";
         tooltip = false;
         on-click = "${pkgs.alacritty}/bin/alacritty --class launcher -e ${pkgs.impala}/bin/impala";

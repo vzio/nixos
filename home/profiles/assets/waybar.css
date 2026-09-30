@@ -32,12 +32,18 @@ window#waybar {
 
 #pulseaudio,
 #cpu,
+#temperature,
+#custom-gpu,
 #memory,
 #battery,
 #network,
 #tray {
   padding: 0 10px;
   color: #a7a7a7;
+}
+
+#temperature.critical {
+  color: #c53030;
 }
 
 #battery.warning {
