@@ -185,6 +185,21 @@ in
     };
   };
 
+  systemd.user.services.hyprpaper-wallpaper = {
+    Unit = {
+      Description = "Apply wallpaper over hyprpaper IPC";
+      PartOf = [ "graphical-session.target" ];
+      Requires = [ "hyprpaper.service" ];
+      After = [ "hyprpaper.service" ];
+    };
+    Service = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+      ExecStart = "${pkgs.bash}/bin/bash -c 'for i in {1..30}; do ${hyprctl} hyprpaper wallpaper \",${wallpaper}\" && exit 0; ${pkgs.coreutils}/bin/sleep 1; done; exit 1'";
+    };
+    Install.WantedBy = [ "graphical-session.target" ];
+  };
+
   services.cliphist.enable = true;
 
   systemd.user.services.hyprpolkitagent = {
