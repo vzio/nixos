@@ -10,6 +10,8 @@ let
 
   wallpaper = ./assets/bg.jpg;
 
+  popup = "[float; size 1280 864; center]";
+
   lockCmd = "${pkgs.waylock}/bin/waylock -fork-on-lock -init-color 0x121212 -input-color 0x89492a -input-alt-color 0xd87c4a -fail-color 0xc53030";
 in
 {
@@ -34,7 +36,7 @@ in
       ];
 
       exec-once = [
-        "${terminal} --class scratchpad -e ${pkgs.zellij}/bin/zellij --layout default attach -c main"
+        "[workspace special:main silent] ${terminal} --class scratchpad -e ${pkgs.zellij}/bin/zellij attach --create main"
       ];
 
       general = {
@@ -57,13 +59,6 @@ in
 
       input.touchpad.natural_scroll = true;
 
-      window_rule = [
-        "workspace special:main, class:^(scratchpad)$"
-        "float, class:^(launcher)$"
-        "size 50% 60%, class:^(launcher)$"
-        "center, class:^(launcher)$"
-      ];
-
       bind = [
         "$mod, T, exec, $terminal"
         "$mod, Q, killactive"
@@ -71,11 +66,11 @@ in
         "$mod, F, fullscreen"
         "$mod, S, layoutmsg, togglesplit"
         "$mod, SPACE, togglespecialworkspace, main"
-        "$mod, R, exec, ${terminal} --class launcher -e ${pkgs.sway-launcher-desktop}/bin/sway-launcher-desktop"
+        "$mod, R, exec, ${popup} ${terminal} --class launcher -e ${pkgs.sway-launcher-desktop}/bin/sway-launcher-desktop"
         "$mod, E, exec, ${terminal} -e ${pkgs.yazi}/bin/yazi"
         "$mod, ESCAPE, exec, ${loginctl} lock-session"
         "$mod SHIFT, M, exit"
-        "$mod SHIFT, V, exec, ${terminal} --class launcher -e ${pkgs.bash}/bin/bash -c '${pkgs.cliphist}/bin/cliphist list | ${pkgs.fzf}/bin/fzf --no-sort | ${pkgs.cliphist}/bin/cliphist decode | ${pkgs.wl-clipboard}/bin/wl-copy'"
+        "$mod SHIFT, V, exec, ${popup} ${terminal} --class launcher -e ${pkgs.bash}/bin/bash -c '${pkgs.cliphist}/bin/cliphist list | ${pkgs.fzf}/bin/fzf --no-sort | ${pkgs.cliphist}/bin/cliphist decode | ${pkgs.wl-clipboard}/bin/wl-copy'"
 
         "$mod, H, movefocus, l"
         "$mod, L, movefocus, r"
@@ -134,14 +129,17 @@ in
     };
   };
 
-  services.hyprpaper = {
-    enable = true;
-    settings = {
-      ipc = "on";
-      splash = false;
-      preload = [ "${wallpaper}" ];
-      wallpaper = [ ",${wallpaper}" ];
+  systemd.user.services.swaybg = {
+    Unit = {
+      Description = "Wallpaper";
+      PartOf = [ "graphical-session.target" ];
+      After = [ "graphical-session.target" ];
     };
+    Service = {
+      ExecStart = "${pkgs.swaybg}/bin/swaybg --mode fill --image ${wallpaper}";
+      Restart = "on-failure";
+    };
+    Install.WantedBy = [ "graphical-session.target" ];
   };
 
   services.hypridle = {
@@ -183,21 +181,6 @@ in
       default-timeout = 5000;
       anchor = "top-right";
     };
-  };
-
-  systemd.user.services.hyprpaper-wallpaper = {
-    Unit = {
-      Description = "Apply wallpaper over hyprpaper IPC";
-      PartOf = [ "graphical-session.target" ];
-      Requires = [ "hyprpaper.service" ];
-      After = [ "hyprpaper.service" ];
-    };
-    Service = {
-      Type = "oneshot";
-      RemainAfterExit = true;
-      ExecStart = "${pkgs.bash}/bin/bash -c 'for i in {1..30}; do ${hyprctl} hyprpaper wallpaper \",${wallpaper}\" && exit 0; ${pkgs.coreutils}/bin/sleep 1; done; exit 1'";
-    };
-    Install.WantedBy = [ "graphical-session.target" ];
   };
 
   services.cliphist.enable = true;
