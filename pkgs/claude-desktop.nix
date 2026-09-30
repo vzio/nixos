@@ -5,6 +5,9 @@
 , makeWrapper
 , autoPatchelfHook
 , wrapGAppsHook3
+, addDriverRunpath
+, libglvnd
+, vulkan-loader
 , alsa-lib
 , at-spi2-atk
 , at-spi2-core
@@ -79,18 +82,20 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     libxkbcommon
     libxrandr
     libxshmfence
+    libglvnd
     mesa
     nspr
     nss
     pango
     systemdLibs
+    vulkan-loader
   ];
 
   dontWrapGApps = true;
 
   unpackPhase = ''
     runHook preUnpack
-    dpkg -x $src .
+    dpkg-deb --fsys-tarfile $src | tar -x --no-same-permissions --no-same-owner
     runHook postUnpack
   '';
 
@@ -106,6 +111,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
     makeWrapper $out/lib/claude-desktop/claude-desktop $out/bin/claude-desktop \
       --add-flags "--disable-setuid-sandbox" \
+      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libglvnd vulkan-loader libgbm ]}:${addDriverRunpath.driverLink}/lib" \
       "''${gappsWrapperArgs[@]}"
 
     runHook postInstall

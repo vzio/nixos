@@ -2,6 +2,8 @@
 {
   home.sessionVariables.NIXOS_OZONE_WL = "1";
 
+  home.packages = [ (pkgs.callPackage ../../pkgs/claude-desktop.nix { }) ];
+
   programs.bash = {
     enable = true;
     initExtra = ''
