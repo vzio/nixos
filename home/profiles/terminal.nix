@@ -52,7 +52,6 @@
     settings = {
       copy_command = "wl-copy";
       pane_frames = false;
-      default_layout = "compact";
       session_serialization = false;
     };
   };
