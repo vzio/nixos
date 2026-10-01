@@ -23,6 +23,7 @@
                 useGlobalPkgs = true;
                 useUserPackages = true;
                 backupFileExtension = "backup";
+                overwriteBackup = true;
                 extraSpecialArgs = { inherit inputs; };
                 users.vaz = import ./home/vaz;
               };
