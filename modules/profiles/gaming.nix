@@ -15,6 +15,9 @@
 
   environment.systemPackages = with pkgs; [
     wine
+    vintagestory
+    dwarf-fortress
+    cataclysm-dda
     bolt-launcher
     appimage-run
   ];
