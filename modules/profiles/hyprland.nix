@@ -11,6 +11,7 @@
   };
 
   security.pam.services.greetd.enableGnomeKeyring = true;
+  security.pam.services.waylock = { };
 
   xdg.portal = {
     extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
