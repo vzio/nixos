@@ -157,6 +157,25 @@ in
     };
   };
 
+  systemd.user.services.gpu-fan-kick = {
+    Unit = {
+      Description = "Spike the dGPU at login so its firmware takes over the fans";
+      After = [ "graphical-session.target" ];
+      PartOf = [ "graphical-session.target" ];
+      ConditionEnvironment = "WAYLAND_DISPLAY";
+    };
+    Service = {
+      Type = "oneshot";
+      Environment = [
+        "__NV_PRIME_RENDER_OFFLOAD=1"
+        "__GLX_VENDOR_LIBRARY_NAME=nvidia"
+      ];
+      ExecStart = "${pkgs.coreutils}/bin/timeout 45 ${pkgs.glmark2}/bin/glmark2-wayland";
+      SuccessExitStatus = "0 124";
+    };
+    Install.WantedBy = [ "graphical-session.target" ];
+  };
+
   services.mako = {
     enable = true;
     settings = {
