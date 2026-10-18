@@ -170,7 +170,7 @@ in
         "__NV_PRIME_RENDER_OFFLOAD=1"
         "__GLX_VENDOR_LIBRARY_NAME=nvidia"
       ];
-      ExecStart = "${pkgs.coreutils}/bin/timeout 45 ${pkgs.glmark2}/bin/glmark2-wayland";
+      ExecStart = "${pkgs.coreutils}/bin/timeout 45 ${pkgs.glmark2}/bin/glmark2-wayland --off-screen";
       SuccessExitStatus = "0 124";
     };
     Install.WantedBy = [ "graphical-session.target" ];
