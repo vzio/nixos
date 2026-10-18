@@ -1,7 +1,6 @@
 { config, pkgs, ... }:
 let
   terminal = "${pkgs.alacritty}/bin/alacritty";
-  hyprctl = "${pkgs.hyprland}/bin/hyprctl";
   loginctl = "${pkgs.systemd}/bin/loginctl";
   wpctl = "${pkgs.wireplumber}/bin/wpctl";
 
@@ -143,27 +142,16 @@ in
   };
 
   services.hypridle = {
-    enable = false;
+    enable = true;
     settings = {
       general = {
         lock_cmd = "${pkgs.procps}/bin/pidof waylock || ${lockCmd}";
-        before_sleep_cmd = "${loginctl} lock-session";
-        after_sleep_cmd = "${hyprctl} dispatch dpms on";
       };
 
       listener = [
         {
-          timeout = 600;
-          on-timeout = "${loginctl} lock-session";
-        }
-        {
-          timeout = 900;
-          on-timeout = "${hyprctl} dispatch dpms off";
-          on-resume = "${hyprctl} dispatch dpms on";
-        }
-        {
           timeout = 1800;
-          on-timeout = "${pkgs.systemd}/bin/systemctl suspend";
+          on-timeout = "${loginctl} lock-session";
         }
       ];
     };
