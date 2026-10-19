@@ -86,6 +86,7 @@ in
         "$mod CTRL, K, resizeactive, 0 -40"
         "$mod CTRL, J, resizeactive, 0 40"
 
+        "$mod, TAB, swapactiveworkspaces, HDMI-A-2 eDP-1"
         "$mod, O, movecurrentworkspacetomonitor, +1"
 
         "$mod, mouse_down, workspace, e+1"
