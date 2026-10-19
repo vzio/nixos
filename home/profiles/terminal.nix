@@ -53,7 +53,6 @@
       copy_command = "wl-copy";
       pane_frames = false;
       session_serialization = false;
-      support_kitty_keyboard_protocol = false;
     };
   };
 
