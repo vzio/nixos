@@ -12,6 +12,29 @@ let
   popup = "[float; size 1280 864; center]";
 
   lockCmd = "${pkgs.waylock}/bin/waylock -fork-on-lock -init-color 0x121212 -input-color 0x89492a -input-alt-color 0xd87c4a -fail-color 0xc53030";
+
+  nvidiaSmi = "/run/current-system/sw/bin/nvidia-smi";
+
+  gpuFanKick = pkgs.writeShellScript "gpu-fan-kick" ''
+    export __NV_PRIME_RENDER_OFFLOAD=1
+    export __GLX_VENDOR_LIBRARY_NAME=nvidia
+
+    ${pkgs.glmark2}/bin/glmark2-wayland --off-screen >/dev/null 2>&1 &
+    burn=$!
+    trap 'kill $burn 2>/dev/null' EXIT
+
+    elapsed=0
+    while [ "$elapsed" -lt 180 ]; do
+      kill -0 $burn 2>/dev/null || break
+      temp=$(${nvidiaSmi} --query-gpu=temperature.gpu --format=csv,noheader 2>/dev/null)
+      case "$temp" in
+        ''' | *[!0-9]* ) ;;
+        * ) [ "$temp" -ge 65 ] && break ;;
+      esac
+      sleep 2
+      elapsed=$((elapsed + 2))
+    done
+  '';
 in
 {
   wayland.windowManager.hyprland = {
@@ -167,12 +190,7 @@ in
     };
     Service = {
       Type = "oneshot";
-      Environment = [
-        "__NV_PRIME_RENDER_OFFLOAD=1"
-        "__GLX_VENDOR_LIBRARY_NAME=nvidia"
-      ];
-      ExecStart = "${pkgs.coreutils}/bin/timeout 45 ${pkgs.glmark2}/bin/glmark2-wayland --off-screen";
-      SuccessExitStatus = "0 124";
+      ExecStart = "${gpuFanKick}";
     };
     Install.WantedBy = [ "graphical-session.target" ];
   };
