@@ -1,4 +1,29 @@
 { config, osConfig, pkgs, ... }:
+let
+  nvidiaSmi = "${osConfig.hardware.nvidia.package.bin}/bin/nvidia-smi";
+  systemctl = "${pkgs.systemd}/bin/systemctl";
+
+  gpuStatus = pkgs.writeShellScript "waybar-gpu-status" ''
+    temp=$(${nvidiaSmi} --query-gpu=temperature.gpu --format=csv,noheader 2>/dev/null)
+    case "$temp" in
+      ''' | *[!0-9]* ) temp="--" ;;
+    esac
+
+    case "$(${systemctl} --user is-active gpu-fan-kick 2>/dev/null)" in
+      active | activating ) class="burning" ;;
+      * ) class="" ;;
+    esac
+
+    printf '{"text":"%s","class":"%s"}\n' "$temp" "$class"
+  '';
+
+  gpuToggle = pkgs.writeShellScript "waybar-gpu-toggle" ''
+    case "$(${systemctl} --user is-active gpu-fan-kick 2>/dev/null)" in
+      active | activating ) ${systemctl} --user stop gpu-fan-kick ;;
+      * ) ${systemctl} --user start --no-block gpu-fan-kick ;;
+    esac
+  '';
+in
 {
   programs.waybar = {
     enable = true;
@@ -44,8 +69,10 @@
       };
 
       "custom/gpu" = {
-        interval = 5;
-        exec = "${osConfig.hardware.nvidia.package.bin}/bin/nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader";
+        interval = 2;
+        return-type = "json";
+        exec = "${gpuStatus}";
+        on-click = "${gpuToggle}";
         format = "gpu {}°C";
         tooltip = false;
       };
