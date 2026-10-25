@@ -16,9 +16,6 @@
           other-lines = "disable";
         };
       };
-      keys.normal = {
-        space.l = ":toggle lsp.display-inlay-hints";
-      };
     };
   };
 

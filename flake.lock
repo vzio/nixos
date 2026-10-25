@@ -6,11 +6,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1792855220,
-        "narHash": "sha256-YxH1Wp1HyhNQGgCgmJE262v8t0ZsILJEr41ZvYqsz6E=",
+        "lastModified": 1792893829,
+        "narHash": "sha256-pp5FQflhi53sX+97/uVJDE6uipmbtih7BUZL4NI1c4M=",
         "owner": "vzio",
         "repo": "helix",
-        "rev": "78f81956bebd9b2520643680be6a97ceff953333",
+        "rev": "919ec1b5d587d15f49ee639f0abd48f9965c097d",
         "type": "github"
       },
       "original": {
