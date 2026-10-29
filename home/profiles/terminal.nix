@@ -1,4 +1,7 @@
-{ config, pkgs, ... }:
+{ config, inputs, pkgs, ... }:
+let
+  herdr = inputs.herdr.packages.${pkgs.stdenv.hostPlatform.system}.herdr;
+in
 {
   programs.alacritty = {
     enable = true;
@@ -47,23 +50,5 @@
     };
   };
 
-  programs.zellij = {
-    enable = true;
-    settings = {
-      copy_command = "wl-copy";
-      pane_frames = false;
-      session_serialization = false;
-    };
-  };
-
-  xdg.configFile."zellij/layouts/default.kdl".text = ''
-    layout {
-      pane size=1 borderless=true {
-        plugin location="zellij:compact-bar"
-      }
-      pane command="bash" {
-        args "-c" "fastfetch; exec bash"
-      }
-    }
-  '';
+  home.packages = [ herdr ];
 }

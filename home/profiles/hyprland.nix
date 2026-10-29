@@ -1,6 +1,7 @@
-{ config, pkgs, ... }:
+{ config, inputs, pkgs, ... }:
 let
   terminal = "${pkgs.alacritty}/bin/alacritty";
+  herdr = "${inputs.herdr.packages.${pkgs.stdenv.hostPlatform.system}.herdr}/bin/herdr";
   loginctl = "${pkgs.systemd}/bin/loginctl";
   wpctl = "${pkgs.wireplumber}/bin/wpctl";
 
@@ -56,7 +57,7 @@ in
       ];
 
       exec-once = [
-        "[workspace special:main silent] ${terminal} --class scratchpad -e ${pkgs.zellij}/bin/zellij attach --create main"
+        "[workspace special:main silent] ${terminal} --class scratchpad -e ${herdr}"
       ];
 
       general = {
