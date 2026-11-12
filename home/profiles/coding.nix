@@ -7,7 +7,6 @@ in
 
   xdg.configFile."vortex/config.toml".source =
     (pkgs.formats.toml { }).generate "vortex-config.toml" {
-      theme = "ashen";
       editor = {
         lsp = {
           display-messages = true;
