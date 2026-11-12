@@ -4,7 +4,7 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
-    helix.url = "github:vzio/helix";
+    vortex.url = "github:vzio/vortex";
     herdr.url = "github:herdrdev/herdr-nix";
     home-manager = {
       url = "github:nix-community/home-manager/release-26.05";

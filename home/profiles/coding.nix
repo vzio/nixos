@@ -1,9 +1,12 @@
 { config, inputs, pkgs, ... }:
+let
+  vortex = inputs.vortex.packages.${pkgs.stdenv.hostPlatform.system}.default;
+in
 {
-  programs.helix = {
-    enable = true;
-    package = inputs.helix.packages.${pkgs.stdenv.hostPlatform.system}.default;
-    settings = {
+  home.packages = [ vortex ];
+
+  xdg.configFile."vortex/config.toml".source =
+    (pkgs.formats.toml { }).generate "vortex-config.toml" {
       theme = "ashen";
       editor = {
         lsp = {
@@ -17,7 +20,6 @@
         };
       };
     };
-  };
 
   programs.git = {
     enable = true;
