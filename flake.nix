@@ -3,6 +3,7 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     helix.url = "github:vzio/helix";
     herdr.url = "github:herdrdev/herdr-nix";
     home-manager = {
@@ -21,6 +22,14 @@
             ./hosts/${hostname}
             home-manager.nixosModules.home-manager
             {
+              nixpkgs.overlays = [
+                (final: prev: {
+                  claude-code = (import inputs.nixpkgs-unstable {
+                    inherit (prev) system config;
+                  }).claude-code;
+                })
+              ];
+
               home-manager = {
                 useGlobalPkgs = true;
                 useUserPackages = true;
