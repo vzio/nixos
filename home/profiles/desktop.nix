@@ -8,6 +8,7 @@
     enable = true;
     initExtra = ''
       PS1='\[\e[34m\]\u@\h \[\e[90m\]\w \[\e[34m\]>\[\e[0m\] '
+      export PKG_CONFIG_PATH=/etc/profiles/per-user/vaz/lib/pkgconfig
     '';
   };
 }
