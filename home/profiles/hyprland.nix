@@ -88,7 +88,7 @@ in
         "$mod, S, layoutmsg, togglesplit"
         "$mod, SPACE, togglespecialworkspace, main"
         "$mod, R, exec, ${popup} ${terminal} --class launcher -e ${pkgs.sway-launcher-desktop}/bin/sway-launcher-desktop"
-        "$mod, E, exec, ${terminal} -e ${pkgs.yazi}/bin/yazi"
+        "$mod, E, exec, ${pkgs.kdePackages.dolphin}/bin/dolphin"
         "$mod, ESCAPE, exec, ${loginctl} lock-session"
         "$mod SHIFT, M, exit"
         "$mod SHIFT, V, exec, ${popup} ${terminal} --class launcher -e ${pkgs.bash}/bin/bash -c '${pkgs.cliphist}/bin/cliphist list | ${pkgs.fzf}/bin/fzf --no-sort | ${pkgs.cliphist}/bin/cliphist decode | ${pkgs.wl-clipboard}/bin/wl-copy'"
@@ -251,6 +251,20 @@ in
     platformTheme.name = "gtk3";
   };
 
-  programs.yazi.enable = true;
+  home.packages = [
+    pkgs.kdePackages.dolphin
+    pkgs.kdePackages.ark
+  ];
+
+  xdg.configFile."menus/applications.menu".text = ''
+    <!DOCTYPE Menu PUBLIC "-//freedesktop//DTD Menu 1.0//EN" "http://www.freedesktop.org/standards/menu-spec/menu-1.0.dtd">
+    <Menu>
+      <Name>Applications</Name>
+      <DefaultAppDirs/>
+      <DefaultDirectoryDirs/>
+      <Include><All/></Include>
+    </Menu>
+  '';
+
   programs.btop.enable = true;
 }
