@@ -50,5 +50,5 @@ in
     };
   };
 
-  home.packages = [ herdr ];
+  home.packages = [ herdr pkgs.zip pkgs.unzip ];
 }

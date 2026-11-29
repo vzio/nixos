@@ -4,6 +4,8 @@
 
   home.packages = [ (pkgs.callPackage ../../pkgs/claude-desktop.nix { }) ];
 
+  programs.obs-studio.enable = true;
+
   programs.bash = {
     enable = true;
     initExtra = ''
