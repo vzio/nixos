@@ -21,6 +21,7 @@ in
     vortex
     pkgs.lldb
     pkgs.lua5_5
+    pkgs.love
     pkgs.lua-language-server
     pkgs.stylua
     (pkgs.writeShellScriptBin "local-lua-debugger" ''
