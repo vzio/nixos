@@ -8,7 +8,7 @@ in
     settings = {
       window.padding = { x = 0; y = 0; };
       font = {
-        normal.family = "JetBrainsMono Nerd Font Mono";
+        normal.family = "Pixel Code";
         size = 13.0;
         offset = { y = 1; x = 1; };
       };
