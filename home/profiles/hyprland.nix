@@ -4,13 +4,14 @@ let
   herdr = "${inputs.herdr.packages.${pkgs.stdenv.hostPlatform.system}.herdr}/bin/herdr";
   loginctl = "${pkgs.systemd}/bin/loginctl";
   wpctl = "${pkgs.wireplumber}/bin/wpctl";
+  desktop = import ./lib/desktop.nix { inherit pkgs; };
 
-  nvidiaCard = "/dev/dri/card0";
-  intelCard = "/dev/dri/card1";
+  # Stable symlinks created by the udev rules in hosts/rebel/nvidia.nix;
+  # cardN numbering can change between boots.
+  nvidiaCard = "/dev/dri/nvidia-dgpu";
+  intelCard = "/dev/dri/intel-igpu";
 
   wallpaper = ./assets/bg.jpg;
-
-  popup = "[float; size 1280 864; center]";
 
   lockCmd = "${pkgs.waylock}/bin/waylock -fork-on-lock -init-color 0x121212 -input-color 0x89492a -input-alt-color 0xd87c4a -fail-color 0xc53030";
 
@@ -65,7 +66,14 @@ in
         gaps_out = 0;
         border_size = 2;
         layout = "dwindle";
+        "col.active_border" = "rgb(d87c4a)";
+        "col.inactive_border" = "rgb(262626)";
       };
+
+      # TUIs opened from the bar or keybinds (wiremix, impala, bluetuith)
+      windowrule = [
+        "float on, size 960 620, center on, match:class ^(popup)$"
+      ];
 
       animations = {
         enabled = true;
@@ -87,11 +95,12 @@ in
         "$mod, F, fullscreen"
         "$mod, S, layoutmsg, togglesplit"
         "$mod, SPACE, togglespecialworkspace, main"
-        "$mod, R, exec, ${popup} ${terminal} --class launcher -e ${pkgs.sway-launcher-desktop}/bin/sway-launcher-desktop"
+        "$mod, R, exec, ${pkgs.fuzzel}/bin/fuzzel"
         "$mod, E, exec, ${pkgs.kdePackages.dolphin}/bin/dolphin"
         "$mod, ESCAPE, exec, ${loginctl} lock-session"
+        "$mod SHIFT, ESCAPE, exec, ${desktop.powermenu}"
         "$mod SHIFT, M, exit"
-        "$mod SHIFT, V, exec, ${popup} ${terminal} --class launcher -e ${pkgs.bash}/bin/bash -c '${pkgs.cliphist}/bin/cliphist list | ${pkgs.fzf}/bin/fzf --no-sort | ${pkgs.cliphist}/bin/cliphist decode | ${pkgs.wl-clipboard}/bin/wl-copy'"
+        "$mod SHIFT, V, exec, ${desktop.clipboard}"
 
         "$mod, H, movefocus, l"
         "$mod, L, movefocus, r"

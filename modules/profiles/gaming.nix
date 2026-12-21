@@ -4,11 +4,6 @@
     enable = true;
     remotePlay.openFirewall = true;
     dedicatedServer.openFirewall = true;
-    extraPackages = with pkgs; [
-      vulkan-loader
-      libGL
-      mesa
-    ];
   };
 
   programs.gamescope.enable = true;
@@ -20,6 +15,5 @@
     dwarf-fortress
     cataclysm-dda
     bolt-launcher
-    appimage-run
   ];
 }

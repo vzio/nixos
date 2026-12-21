@@ -4,8 +4,14 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
-    vortex.url = "github:vzio/vortex";
-    herdr.url = "github:herdrdev/herdr-nix";
+    vortex = {
+      url = "github:vzio/vortex";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
+    herdr = {
+      url = "github:herdrdev/herdr-nix";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
     home-manager = {
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -25,7 +31,8 @@
               nixpkgs.overlays = [
                 (final: prev: {
                   claude-code = (import inputs.nixpkgs-unstable {
-                    inherit (prev) system config;
+                    inherit (prev.stdenv.hostPlatform) system;
+                    inherit (prev) config;
                   }).claude-code;
                 })
               ];
@@ -43,6 +50,8 @@
         };
     in
     {
+      formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixfmt-rfc-style;
+
       nixosConfigurations = {
         rebel = mkHost { hostname = "rebel"; };
       };

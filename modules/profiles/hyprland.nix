@@ -26,7 +26,6 @@
     waylock
     grimblast
     satty
-    sway-launcher-desktop
     fzf
     brightnessctl
     playerctl
