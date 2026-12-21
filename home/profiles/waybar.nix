@@ -1,5 +1,10 @@
 { config, osConfig, pkgs, ... }:
 let
+  desktop = import ./lib/desktop.nix { inherit pkgs; };
+
+  # Icon in the accent colour, value in the normal text colour.
+  icon = glyph: "<span color='#d87c4a'>${glyph}</span>";
+
   nvidiaSmi = "${osConfig.hardware.nvidia.package.bin}/bin/nvidia-smi";
   systemctl = "${pkgs.systemd}/bin/systemctl";
 
@@ -32,39 +37,61 @@ in
     settings.mainBar = {
       layer = "top";
       position = "top";
-      height = 28;
+      height = 30;
+      spacing = 0;
 
-      modules-left = [ "hyprland/workspaces" ];
+      modules-left = [ "custom/logo" "hyprland/workspaces" "hyprland/window" ];
       modules-center = [ "clock" ];
-      modules-right = [ "pulseaudio" "cpu" "temperature" "custom/gpu" "memory" "battery" "network" "tray" ];
+      modules-right = [ "group/hardware" "group/connectivity" "tray" "custom/power" ];
+
+      "custom/logo" = {
+        format = "";
+        tooltip-format = "Launch app";
+        on-click = "${pkgs.fuzzel}/bin/fuzzel";
+      };
 
       "hyprland/workspaces" = {
         disable-scroll = true;
         format = "{name}";
       };
 
-      clock = {
-        format = "{:%a %d %b  %H:%M}";
-        tooltip = false;
+      "hyprland/window" = {
+        format = "{title}";
+        max-length = 60;
+        separate-outputs = true;
       };
 
-      pulseaudio = {
-        format = "vol {volume}%";
-        format-muted = "vol --";
-        scroll-step = 5;
-        on-click = "${pkgs.alacritty}/bin/alacritty --class launcher -e ${pkgs.wiremix}/bin/wiremix";
+      clock = {
+        # The date is dimmed; the span opens before the time field because chrono
+        # format specs must start with "%".
+        format = "<span color='#6a6a6a'>{:%a %d %b</span>  %H:%M}";
+        tooltip-format = "<tt>{calendar}</tt>";
+        calendar = {
+          mode = "month";
+          weeks-pos = "";
+          format = {
+            months = "<span color='#e5e5e5'><b>{}</b></span>";
+            weekdays = "<span color='#6a6a6a'>{}</span>";
+            today = "<span color='#d87c4a'><b>{}</b></span>";
+          };
+        };
+      };
+
+      "group/hardware" = {
+        orientation = "horizontal";
+        modules = [ "cpu" "temperature" "custom/gpu" "memory" ];
       };
 
       cpu = {
         interval = 5;
-        format = "cpu {usage}%";
+        format = "${icon ""} {usage}%";
       };
 
       temperature = {
         interval = 5;
         hwmon-path-abs = "/sys/devices/platform/coretemp.0/hwmon";
         input-filename = "temp1_input";
-        format = "cpu {temperatureC}°C";
+        format = "${icon ""} {temperatureC}°";
         critical-threshold = 90;
       };
 
@@ -73,34 +100,73 @@ in
         return-type = "json";
         exec = "${gpuStatus}";
         on-click = "${gpuToggle}";
-        format = "gpu {}°C";
+        format = "${icon "󰢮"} {}°";
         tooltip = false;
       };
 
       memory = {
         interval = 5;
-        format = "mem {percentage}%";
+        format = "${icon ""} {percentage}%";
+        tooltip-format = "{used:0.1f} / {total:0.1f} GiB used";
+      };
+
+      "group/connectivity" = {
+        orientation = "horizontal";
+        modules = [ "network" "bluetooth" "pulseaudio" "battery" ];
+      };
+
+      network = {
+        interval = 2;
+        format-wifi = "${icon "󰖩"} <span color='#535353'>↓</span>{bandwidthDownBytes} <span color='#535353'>↑</span>{bandwidthUpBytes}";
+        format-ethernet = "${icon "󰈀"} <span color='#535353'>↓</span>{bandwidthDownBytes} <span color='#535353'>↑</span>{bandwidthUpBytes}";
+        format-disconnected = "󰖪 offline";
+        tooltip-format-wifi = "{essid} ({signalStrength}%)\n{ipaddr}";
+        tooltip-format-ethernet = "{ifname}\n{ipaddr}";
+        on-click = desktop.popup "${pkgs.impala}/bin/impala";
+      };
+
+      bluetooth = {
+        format = "${icon "󰂯"}";
+        format-connected = "${icon "󰂱"} {num_connections}";
+        format-off = "󰂲";
+        format-disabled = "󰂲";
+        tooltip-format-connected = "{device_enumerate}";
+        tooltip-format-enumerate-connected = "{device_alias}";
+        on-click = desktop.popup "${pkgs.bluetuith}/bin/bluetuith";
+      };
+
+      pulseaudio = {
+        format = "${icon "{icon}"} {volume}%";
+        format-bluetooth = "${icon "󰋋"} {volume}%";
+        format-muted = "󰖁 muted";
+        format-icons.default = [ "󰕿" "󰖀" "󰕾" ];
+        scroll-step = 5;
+        on-click = desktop.popup "${pkgs.wiremix}/bin/wiremix";
+        on-click-right = "${pkgs.wireplumber}/bin/wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
       };
 
       battery = {
-        format = "bat {capacity}%";
-        format-charging = "chg {capacity}%";
+        format = "${icon "{icon}"} {capacity}%";
+        format-charging = "${icon "󰂄"} {capacity}%";
+        format-plugged = "${icon "󰚥"} {capacity}%";
+        format-icons = [ "󰁺" "󰁼" "󰁾" "󰂀" "󰁹" ];
+        tooltip-format = "{timeTo}";
         states = {
           warning = 30;
           critical = 15;
         };
       };
 
-      network = {
-        interval = 2;
-        format-wifi = "↓{bandwidthDownBytes} ↑{bandwidthUpBytes}";
-        format-ethernet = "↓{bandwidthDownBytes} ↑{bandwidthUpBytes}";
-        format-disconnected = "offline";
-        tooltip = false;
-        on-click = "${pkgs.alacritty}/bin/alacritty --class launcher -e ${pkgs.impala}/bin/impala";
+      tray = {
+        icon-size = 15;
+        spacing = 10;
       };
 
-      tray.icon-size = 16;
+      "custom/power" = {
+        format = "󰐥";
+        tooltip-format = "Power menu";
+        on-click = "${desktop.powermenu}";
+      };
     };
 
     style = builtins.readFile ./assets/waybar.css;

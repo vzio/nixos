@@ -3,6 +3,7 @@
   imports = [
     ../profiles/desktop.nix
     ../profiles/hyprland.nix
+    ../profiles/launcher.nix
     ../profiles/waybar.nix
     ../profiles/terminal.nix
     ../profiles/coding.nix
