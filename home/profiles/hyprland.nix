@@ -26,7 +26,7 @@ let
     trap cleanup EXIT
 
     elapsed=0
-    while [ "$elapsed" -lt 180 ]; do
+    while [ "$elapsed" -lt 60 ]; do
       if [ -z "$burn" ] || ! kill -0 "$burn" 2>/dev/null; then
         ${pkgs.glmark2}/bin/glmark2-wayland --off-screen >&2 &
         burn=$!
