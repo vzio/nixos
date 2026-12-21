@@ -16,6 +16,7 @@
   environment.systemPackages = with pkgs; [
     wine
     vintagestory
+    prismlauncher
     dwarf-fortress
     cataclysm-dda
     bolt-launcher
