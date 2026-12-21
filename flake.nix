@@ -4,10 +4,7 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
-    vortex = {
-      url = "github:vzio/vortex";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
-    };
+    vortex.url = "github:vzio/vortex";
     herdr = {
       url = "github:herdrdev/herdr-nix";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
