@@ -195,6 +195,7 @@ in
       After = [ "graphical-session.target" ];
       PartOf = [ "graphical-session.target" ];
       ConditionEnvironment = "WAYLAND_DISPLAY";
+      RefuseManualStart = true;
     };
     Service = {
       Type = "oneshot";
