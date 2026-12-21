@@ -5,8 +5,10 @@ let
   loginctl = "${pkgs.systemd}/bin/loginctl";
   wpctl = "${pkgs.wireplumber}/bin/wpctl";
 
-  nvidiaCard = "/dev/dri/card0";
-  intelCard = "/dev/dri/card1";
+  # Stable symlinks created by the udev rules in hosts/rebel/nvidia.nix;
+  # cardN numbering can change between boots.
+  nvidiaCard = "/dev/dri/nvidia-dgpu";
+  intelCard = "/dev/dri/intel-igpu";
 
   wallpaper = ./assets/bg.jpg;
 
