@@ -122,7 +122,7 @@ in
         format-disconnected = "󰖪 offline";
         tooltip-format-wifi = "{essid} ({signalStrength}%)\n{ipaddr}";
         tooltip-format-ethernet = "{ifname}\n{ipaddr}";
-        on-click = desktop.popup "${pkgs.impala}/bin/impala";
+        on-click = desktop.popup "${pkgs.networkmanager}/bin/nmtui connect";
       };
 
       bluetooth = {

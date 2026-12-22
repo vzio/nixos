@@ -41,6 +41,5 @@
     spotify
     wiremix
     bluetuith
-    impala
   ];
 }

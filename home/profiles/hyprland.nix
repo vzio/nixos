@@ -70,7 +70,7 @@ in
         "col.inactive_border" = "rgb(262626)";
       };
 
-      # TUIs opened from the bar or keybinds (wiremix, impala, bluetuith)
+      # TUIs opened from the bar or keybinds (wiremix, nmtui, bluetuith)
       windowrule = [
         "float on, size 960 620, center on, match:class ^(popup)$"
       ];
