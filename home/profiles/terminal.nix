@@ -63,10 +63,18 @@
     };
 
     # Alt+h/j/k/l (move) and Alt+n (new pane) are Zellij defaults.
+    # Session mode moves from Ctrl+o to Alt+w: vortex uses Ctrl+o to jump back.
     extraConfig = ''
       keybinds {
+          unbind "Ctrl o"
           shared_except "locked" {
               bind "Alt N" { NewTab; }
+          }
+          shared_except "session" "locked" {
+              bind "Alt w" { SwitchToMode "Session"; }
+          }
+          session {
+              bind "Alt w" { SwitchToMode "Normal"; }
           }
       }
     '';
