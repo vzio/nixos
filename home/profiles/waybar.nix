@@ -3,7 +3,7 @@ let
   desktop = import ./lib/desktop.nix { inherit pkgs; };
 
   # Icon in the accent colour, value in the normal text colour.
-  icon = glyph: "<span color='#d87c4a'>${glyph}</span>";
+  icon = glyph: "<span color='#d32836'>${glyph}</span>";
 
   nvidiaSmi = "${osConfig.hardware.nvidia.package.bin}/bin/nvidia-smi";
   systemctl = "${pkgs.systemd}/bin/systemctl";
@@ -64,15 +64,15 @@ in
       clock = {
         # The date is dimmed; the span opens before the time field because chrono
         # format specs must start with "%".
-        format = "<span color='#6a6a6a'>{:%a %d %b</span>  %H:%M}";
+        format = "<span color='#7d7d7f'>{:%a %d %b</span>  %H:%M}";
         tooltip-format = "<tt>{calendar}</tt>";
         calendar = {
           mode = "month";
           weeks-pos = "";
           format = {
-            months = "<span color='#e5e5e5'><b>{}</b></span>";
-            weekdays = "<span color='#6a6a6a'>{}</span>";
-            today = "<span color='#d87c4a'><b>{}</b></span>";
+            months = "<span color='#d7d7da'><b>{}</b></span>";
+            weekdays = "<span color='#7d7d7f'>{}</span>";
+            today = "<span color='#e2595c'><b>{}</b></span>";
           };
         };
       };
@@ -117,8 +117,8 @@ in
 
       network = {
         interval = 2;
-        format-wifi = "${icon "󰖩"} <span color='#535353'>↓</span>{bandwidthDownBytes} <span color='#535353'>↑</span>{bandwidthUpBytes}";
-        format-ethernet = "${icon "󰈀"} <span color='#535353'>↓</span>{bandwidthDownBytes} <span color='#535353'>↑</span>{bandwidthUpBytes}";
+        format-wifi = "${icon "󰖩"} <span color='#636364'>↓</span>{bandwidthDownBytes} <span color='#636364'>↑</span>{bandwidthUpBytes}";
+        format-ethernet = "${icon "󰈀"} <span color='#636364'>↓</span>{bandwidthDownBytes} <span color='#636364'>↑</span>{bandwidthUpBytes}";
         format-disconnected = "󰖪 offline";
         tooltip-format-wifi = "{essid} ({signalStrength}%)\n{ipaddr}";
         tooltip-format-ethernet = "{ifname}\n{ipaddr}";

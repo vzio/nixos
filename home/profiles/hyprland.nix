@@ -13,7 +13,7 @@ let
 
   wallpaper = ./assets/bg.jpg;
 
-  lockCmd = "${pkgs.waylock}/bin/waylock -fork-on-lock -init-color 0x121212 -input-color 0x89492a -input-alt-color 0xd87c4a -fail-color 0xc53030";
+  lockCmd = "${pkgs.waylock}/bin/waylock -fork-on-lock -init-color 0x0f0f0f -input-color 0x4a141c -input-alt-color 0x871c3e -fail-color 0xd32836";
 
   gpuFanKick = pkgs.writeShellScript "gpu-fan-kick" ''
     export __NV_PRIME_RENDER_OFFLOAD=1
@@ -66,8 +66,8 @@ in
         gaps_out = 0;
         border_size = 2;
         layout = "dwindle";
-        "col.active_border" = "rgb(d87c4a)";
-        "col.inactive_border" = "rgb(262626)";
+        "col.active_border" = "rgb(d32836)";
+        "col.inactive_border" = "rgb(29292a)";
       };
 
       # TUIs opened from the bar or keybinds (wiremix, impala, bluetuith)
@@ -208,9 +208,9 @@ in
     enable = true;
     settings = {
       font = "JetBrainsMono Nerd Font Mono 10";
-      background-color = "#121212";
-      text-color = "#b4b4b4";
-      border-color = "#89492a";
+      background-color = "#0f0f0f";
+      text-color = "#c6c6c9";
+      border-color = "#871c3e";
       border-size = 1;
       padding = "8";
       default-timeout = 5000;

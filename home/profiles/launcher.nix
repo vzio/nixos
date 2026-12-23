@@ -21,17 +21,17 @@
       };
 
       colors = {
-        background = "121212f2";
-        text = "b4b4b4ff";
-        prompt = "d87c4aff";
-        placeholder = "535353ff";
-        input = "e5e5e5ff";
-        match = "d87c4aff";
-        selection = "262626ff";
-        selection-text = "e5e5e5ff";
-        selection-match = "d87c4aff";
-        counter = "535353ff";
-        border = "d87c4aff";
+        background = "0f0f0ff2";
+        text = "b1b1b3ff";
+        prompt = "d32836ff";
+        placeholder = "636364ff";
+        input = "d7d7daff";
+        match = "e2595cff";
+        selection = "5a1a22ff";
+        selection-text = "d7d7daff";
+        selection-match = "ffffffff";
+        counter = "636364ff";
+        border = "d32836ff";
       };
 
       border = {
