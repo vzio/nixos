@@ -62,19 +62,43 @@
       show_startup_tips = false;
     };
 
-    # Alt+h/j/k/l (move) and Alt+n (new pane) are Zellij defaults.
-    # Session mode moves from Ctrl+o to Alt+w: vortex uses Ctrl+o to jump back.
+    # Every Zellij key uses Alt, so Ctrl always reaches the program in the pane.
+    # Alt+h/j/k/l (move), Alt+n (new pane) and Alt+f (floating) are defaults.
+    # Modes keep their default letter except resize (n -> r), move (h -> m) and
+    # session (o -> w), whose Alt keys are taken; pane grouping moves p -> v.
     extraConfig = ''
       keybinds {
-          unbind "Ctrl o"
+          unbind "Ctrl b" "Ctrl c" "Ctrl f" "Ctrl g" "Ctrl h" "Ctrl n" "Ctrl o" "Ctrl p" "Ctrl q" "Ctrl s" "Ctrl t"
           shared_except "locked" {
               bind "Alt N" { NewTab; }
-          }
-          shared_except "session" "locked" {
+              bind "Alt g" { SwitchToMode "Locked"; }
+              bind "Alt q" { Quit; }
+              bind "Alt v" { TogglePaneInGroup; }
+              bind "Alt V" { ToggleGroupMarking; }
+              bind "Alt p" { SwitchToMode "Pane"; }
+              bind "Alt t" { SwitchToMode "Tab"; }
+              bind "Alt r" { SwitchToMode "Resize"; }
+              bind "Alt m" { SwitchToMode "Move"; }
+              bind "Alt s" { SwitchToMode "Scroll"; }
               bind "Alt w" { SwitchToMode "Session"; }
+              bind "Alt b" { SwitchToMode "Tmux"; }
+              unbind "Alt P"
           }
-          session {
-              bind "Alt w" { SwitchToMode "Normal"; }
+          // the same key leaves the mode again
+          locked { bind "Alt g" { SwitchToMode "Normal"; }; }
+          pane { bind "Alt p" { SwitchToMode "Normal"; }; }
+          tab { bind "Alt t" { SwitchToMode "Normal"; }; }
+          resize { bind "Alt r" { SwitchToMode "Normal"; }; }
+          move { bind "Alt m" { SwitchToMode "Normal"; }; }
+          session { bind "Alt w" { SwitchToMode "Normal"; }; }
+          tmux { bind "Alt b" { SwitchToMode "Normal"; }; }
+          scroll {
+              bind "Alt s" { SwitchToMode "Normal"; }
+              bind "Alt c" { ScrollToBottom; SwitchToMode "Normal"; }
+          }
+          search {
+              bind "Alt s" { SwitchToMode "Normal"; }
+              bind "Alt c" { ScrollToBottom; SwitchToMode "Normal"; }
           }
       }
     '';
