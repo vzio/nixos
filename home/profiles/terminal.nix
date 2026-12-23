@@ -1,7 +1,4 @@
-{ config, inputs, pkgs, ... }:
-let
-  herdr = inputs.herdr.packages.${pkgs.stdenv.hostPlatform.system}.herdr;
-in
+{ config, pkgs, ... }:
 {
   programs.alacritty = {
     enable = true;
@@ -50,5 +47,50 @@ in
     };
   };
 
-  home.packages = [ herdr pkgs.zip pkgs.unzip ];
+  programs.zellij = {
+    enable = true;
+
+    settings = {
+      theme = "vortex_mono";
+      copy_command = "wl-copy";
+      pane_frames = false;
+      session_serialization = false;
+
+      # First-run screens want to write to config.kdl, which is read-only here.
+      show_release_notes = false;
+      show_setup_screen = false;
+      show_startup_tips = false;
+    };
+
+    # Alt+h/j/k/l (move) and Alt+n (new pane) are Zellij defaults.
+    extraConfig = ''
+      keybinds {
+          shared_except "locked" {
+              bind "Alt N" { NewTab; }
+          }
+      }
+    '';
+
+    themes.vortex_mono = ./assets/zellij-vortex_mono.kdl;
+
+    # Agent status needs no setup: Claude Code reports it to Zellij >= 0.46,
+    # and the compact bar marks the tab.
+    layouts.default = ''
+      layout {
+        default_tab_template {
+          pane size=1 borderless=true {
+            plugin location="compact-bar"
+          }
+          children
+        }
+        tab {
+          pane command="bash" {
+            args "-c" "fastfetch; exec bash"
+          }
+        }
+      }
+    '';
+  };
+
+  home.packages = [ pkgs.zip pkgs.unzip ];
 }

@@ -1,7 +1,6 @@
-{ config, inputs, pkgs, ... }:
+{ config, pkgs, ... }:
 let
   terminal = "${pkgs.alacritty}/bin/alacritty";
-  herdr = "${inputs.herdr.packages.${pkgs.stdenv.hostPlatform.system}.herdr}/bin/herdr";
   loginctl = "${pkgs.systemd}/bin/loginctl";
   wpctl = "${pkgs.wireplumber}/bin/wpctl";
   desktop = import ./lib/desktop.nix { inherit pkgs; };
@@ -58,7 +57,7 @@ in
       ];
 
       exec-once = [
-        "[workspace special:main silent] ${terminal} --class scratchpad -e ${herdr}"
+        "[workspace special:main silent] ${terminal} --class scratchpad -e ${pkgs.zellij}/bin/zellij attach --create main"
       ];
 
       general = {

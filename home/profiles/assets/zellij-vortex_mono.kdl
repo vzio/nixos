@@ -1,0 +1,139 @@
+// Palette: vortex_mono (matches alacritty, waybar, mako, fuzzel and waylock)
+// bg #0f0f0f  raised #1d1d1e  line #29292a  dim #7d7d7f
+// fg #b1b1b3  bright #d7d7da  red #d32836  red light #e2595c
+themes {
+    vortex_mono {
+        text_unselected {
+            base "#b1b1b3"
+            background "#0f0f0f"
+            emphasis_0 "#e2595c"
+            emphasis_1 "#d7d7da"
+            emphasis_2 "#b1b1b3"
+            emphasis_3 "#d32836"
+        }
+        text_selected {
+            base "#d7d7da"
+            background "#4a141c"
+            emphasis_0 "#e2595c"
+            emphasis_1 "#ffffff"
+            emphasis_2 "#d7d7da"
+            emphasis_3 "#e2595c"
+        }
+        ribbon_selected {
+            base "#ffffff"
+            background "#d32836"
+            emphasis_0 "#ffffff"
+            emphasis_1 "#ffffff"
+            emphasis_2 "#d7d7da"
+            emphasis_3 "#ffffff"
+        }
+        ribbon_unselected {
+            base "#b1b1b3"
+            background "#1d1d1e"
+            emphasis_0 "#e2595c"
+            emphasis_1 "#d7d7da"
+            emphasis_2 "#b1b1b3"
+            emphasis_3 "#d32836"
+        }
+        ribbon_hover {
+            base "#d7d7da"
+            background "#29292a"
+            emphasis_0 "#e2595c"
+            emphasis_1 "#ffffff"
+            emphasis_2 "#d7d7da"
+            emphasis_3 "#d32836"
+        }
+        table_title {
+            base "#d32836"
+            background "#0f0f0f"
+            emphasis_0 "#e2595c"
+            emphasis_1 "#d7d7da"
+            emphasis_2 "#b1b1b3"
+            emphasis_3 "#d32836"
+        }
+        table_cell_selected {
+            base "#d7d7da"
+            background "#4a141c"
+            emphasis_0 "#e2595c"
+            emphasis_1 "#ffffff"
+            emphasis_2 "#d7d7da"
+            emphasis_3 "#e2595c"
+        }
+        table_cell_unselected {
+            base "#b1b1b3"
+            background "#0f0f0f"
+            emphasis_0 "#e2595c"
+            emphasis_1 "#d7d7da"
+            emphasis_2 "#b1b1b3"
+            emphasis_3 "#d32836"
+        }
+        list_selected {
+            base "#d7d7da"
+            background "#4a141c"
+            emphasis_0 "#e2595c"
+            emphasis_1 "#ffffff"
+            emphasis_2 "#d7d7da"
+            emphasis_3 "#e2595c"
+        }
+        list_unselected {
+            base "#b1b1b3"
+            background "#0f0f0f"
+            emphasis_0 "#e2595c"
+            emphasis_1 "#d7d7da"
+            emphasis_2 "#b1b1b3"
+            emphasis_3 "#d32836"
+        }
+        frame_unselected {
+            base "#7d7d7f"
+            background "#0f0f0f"
+            emphasis_0 "#e2595c"
+            emphasis_1 "#d7d7da"
+            emphasis_2 "#b1b1b3"
+            emphasis_3 "#d32836"
+        }
+        frame_selected {
+            base "#d32836"
+            background "#0f0f0f"
+            emphasis_0 "#e2595c"
+            emphasis_1 "#d7d7da"
+            emphasis_2 "#b1b1b3"
+            emphasis_3 "#d32836"
+        }
+        frame_highlight {
+            base "#e2595c"
+            background "#0f0f0f"
+            emphasis_0 "#d32836"
+            emphasis_1 "#d7d7da"
+            emphasis_2 "#e2595c"
+            emphasis_3 "#e2595c"
+        }
+        exit_code_success {
+            base "#d7d7da"
+            background "#0f0f0f"
+            emphasis_0 "#b1b1b3"
+            emphasis_1 "#0f0f0f"
+            emphasis_2 "#7d7d7f"
+            emphasis_3 "#b1b1b3"
+        }
+        exit_code_error {
+            base "#e2595c"
+            background "#0f0f0f"
+            emphasis_0 "#b9625e"
+            emphasis_1 "#d32836"
+            emphasis_2 "#7d7d7f"
+            emphasis_3 "#b1b1b3"
+        }
+        multiplayer_user_colors {
+            player_1 "#d32836"
+            player_2 "#d7d7da"
+            player_3 "#b9625e"
+            player_4 "#7d7d7f"
+            player_5 "#e2595c"
+            player_6 "#b1b1b3"
+            player_7 "#9c6a66"
+            player_8 "#979799"
+            player_9 "#ffffff"
+            player_10 "#871c3e"
+        }
+    }
+}
