@@ -3,6 +3,7 @@
   imports = [
     ./hardware-configuration.nix
     ./nvidia.nix
+    ./keyboard.nix
 
     ../../modules/core
     ../../modules/profiles/desktop.nix
