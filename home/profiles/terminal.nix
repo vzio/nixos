@@ -8,43 +8,43 @@ in
     settings = {
       window.padding = { x = 0; y = 0; };
       font = {
-        normal.family = "Pixel Code";
-        size = 13.0;
+        normal.family = "AnonymicePro Nerd Font Mono";
+        size = 15.0;
         offset = { y = 1; x = 1; };
       };
 
       colors = {
         primary = {
-          background = "#121212";
-          foreground = "#b4b4b4";
+          background = "#0f0f0f";
+          foreground = "#c6c6c9";
         };
         cursor = {
-          text = "#121212";
-          cursor = "#d87c4a";
+          text = "#ffffff";
+          cursor = "#d32836";
         };
         selection = {
-          background = "#323232";
-          text = "#e5e5e5";
+          background = "#4a141c";
+          text = "#d7d7da";
         };
         normal = {
-          black   = "#191919";
-          red     = "#c53030";
-          green   = "#6d8b5a";
-          yellow  = "#e5a72a";
-          blue    = "#4a8b8b";
-          magenta = "#b14242";
-          cyan    = "#5fa0a0";
-          white   = "#b4b4b4";
+          black   = "#1d1d1e";
+          red     = "#d32836";
+          green   = "#d7d7da";
+          yellow  = "#b9625e";
+          blue    = "#979799";
+          magenta = "#9c6a66";
+          cyan    = "#c6c6c9";
+          white   = "#b1b1b3";
         };
         bright = {
-          black   = "#535353";
-          red     = "#df6464";
-          green   = "#86a870";
-          yellow  = "#e49a44";
-          blue    = "#5fa0a0";
-          magenta = "#d87c4a";
-          cyan    = "#7fb8b8";
-          white   = "#e5e5e5";
+          black   = "#7d7d7f";
+          red     = "#e2595c";
+          green   = "#ffffff";
+          yellow  = "#b9625e";
+          blue    = "#b1b1b3";
+          magenta = "#e2595c";
+          cyan    = "#d7d7da";
+          white   = "#ffffff";
         };
       };
     };

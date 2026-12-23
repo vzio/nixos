@@ -77,6 +77,7 @@ in
 
   xdg.configFile."vortex/config.toml".source =
     (pkgs.formats.toml { }).generate "vortex-config.toml" {
+      theme = "vortex_mono";
       editor = {
         lsp = {
           display-messages = true;

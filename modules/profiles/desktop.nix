@@ -20,7 +20,7 @@
       nerd-fonts.symbols-only
       noto-fonts
       noto-fonts-color-emoji
-      pixel-code
+      nerd-fonts.anonymice
     ];
 
     fontconfig.defaultFonts = {
