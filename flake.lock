@@ -104,11 +104,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1797993907,
-        "narHash": "sha256-zxQTBiWP1SL0bkVHCrWU/qiFKeAf0pt/C+LxHdo8Dto=",
+        "lastModified": 1798491653,
+        "narHash": "sha256-q+XlEWOFrQHgipTrfkXH2TR4NPfr+jnwuJpa54Ba7zQ=",
         "owner": "vzio",
         "repo": "vortex",
-        "rev": "5376b12f1910a3bde8bfb6b64121cefdd148e8f3",
+        "rev": "cbf0aaea54027d6bec31b294c2dffacf915141ff",
         "type": "github"
       },
       "original": {
